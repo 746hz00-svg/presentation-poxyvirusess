@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Classification and Morphology of Poxviruses</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #112244;
+    --blue: #1a4a8a;
+    --mid: #2a6db5;
+    --sky: #4a9fd8;
+    --pale: #d6eaf8;
+    --pale2: #eaf4fb;
+    --gold: #c8960a;
+    --gold2: #f0b429;
+    --red: #c0392b;
+    --green: #1a7a3c;
+    --white: #ffffff;
+    --off: #f4f7fb;
+    --gray: #7a8fa6;
+    --dark: #1c2d42;
+    --border: #c5d8ed;
+    --shadow: 0 4px 24px rgba(10,22,40,0.13);
+    --shadow2: 0 2px 12px rgba(10,22,40,0.09);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family:'Source Sans 3', sans-serif;
+    background:#1a2540;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+    padding:0;
+  }
+
+  /* ── NAV BAR ── */
+  #navbar {
+    position:fixed; top:0; left:0; width:100%; z-index:1000;
+    background:rgba(10,22,40,0.97);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 2rem; height:52px;
+    border-bottom:1px solid rgba(74,159,216,0.3);
+    backdrop-filter:blur(8px);
+  }
+  #nav-title { color:var(--sky); font-size:13px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; }
+  #nav-controls { display:flex; align-items:center; gap:12px; }
+  .nav-btn {
+    background:rgba(74,159,216,0.15); color:var(--sky);
+    border:1px solid rgba(74,159,216,0.3); border-radius:6px;
+    padding:5px 14px; font-size:13px; cursor:pointer;
+    font-family:'Source Sans 3',sans-serif; font-weight:600;
+    transition:all 0.2s;
+  }
+  .nav-btn:hover { background:rgba(74,159,216,0.3); }
+  #slide-counter { color:var(--gray); font-size:13px; min-width:60px; text-align:center; }
+
+  /* ── SLIDE WRAPPER ── */
+  #slideshow {
+    margin-top:52px;
+    width:100%;
+    max-width:980px;
+    padding:32px 20px 70px;
+  }
+
+  .slide {
+    display:none;
+    background:var(--white);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    min-height:600px;
+    position:relative;
+    animation:fadeIn 0.35s ease;
+    flex-direction:column;
+  }
+  .slide.active { display:flex; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── SLIDE HEADER BAND ── */
+  .slide-header {
+    background:linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    padding:22px 40px 18px;
+    display:flex; align-items:center; gap:16px;
+    position:relative; overflow:hidden;
+  }
+  .slide-header::after {
+    content:''; position:absolute; right:-40px; top:-40px;
+    width:200px; height:200px; border-radius:50%;
+    background:rgba(74,159,216,0.08);
+  }
+  .slide-num {
+    background:rgba(240,180,41,0.18);
+    color:var(--gold2);
+    font-size:11px; font-weight:700; letter-spacing:0.1em;
+    padding:3px 10px; border-radius:20px;
+    border:1px solid rgba(240,180,41,0.35);
+    white-space:nowrap;
+  }
+  .slide-title {
+    font-family:'Playfair Display', serif;
+    color:var(--white); font-size:21px; font-weight:700;
+    line-height:1.25;
+  }
+
+  /* ── CONTENT AREA ── */
+  .slide-body {
+    padding:28px 38px 34px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h2 {
+    font-family:'Playfair Display',serif;
+    color:var(--blue); font-size:16px; font-weight:700;
+    border-bottom:2px solid var(--pale); padding-bottom:5px;
+    margin-bottom:2px;
+  }
+  h3 { color:var(--navy2); font-size:14.5px; font-weight:700; margin-bottom:4px; }
+  p, li { color:var(--dark); font-size:14.5px; line-height:1.65; }
+  ul { padding-left:20px; }
+  li { margin-bottom:3px; }
+  strong { color:var(--navy2); }
+  em { color:var(--blue); font-style:normal; font-weight:600; }
+
+  /* ── CARDS ── */
+  .card {
+    background:var(--off);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:15px 18px;
+  }
+  .card-row { display:flex; gap:14px; }
+  .card-row .card { flex:1; }
+
+  .blue-card { background:var(--pale2); border-left:4px solid var(--mid); border-radius:0 10px 10px 0; padding:13px 16px; }
+  .gold-card { background:#fffbec; border-left:4px solid var(--gold); border-radius:0 10px 10px 0; padding:13px 16px; }
+  .red-card { background:#fff5f5; border-left:4px solid var(--red); border-radius:0 10px 10px 0; padding:13px 16px; }
+  .green-card { background:#f0faf4; border-left:4px solid var(--green); border-radius:0 10px 10px 0; padding:13px 16px; }
+
+  /* ── TABLES ── */
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead tr { background:var(--navy2); color:var(--white); }
+  thead th { padding:9px 11px; text-align:left; font-weight:700; }
+  tbody tr:nth-child(even) { background:var(--pale2); }
+  tbody tr:hover { background:var(--pale); }
+  tbody td { padding:8px 11px; border-bottom:1px solid var(--border); color:var(--dark); vertical-align:top; }
+
+  /* ── BADGES ── */
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11.5px; font-weight:700; margin:1px 2px; }
+  .badge-blue { background:#d0e8f9; color:#0a4080; }
+  .badge-red { background:#fde8e8; color:#8b1c1c; }
+  .badge-green { background:#d8f4e4; color:#0d5c2a; }
+  .badge-gold { background:#fef3cd; color:#7a5800; }
+  .badge-gray { background:#eaeaea; color:#4a4a4a; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box { background:linear-gradient(135deg,#e8f4fd,#f0f8ff); border:1.5px solid var(--sky); border-radius:12px; padding:13px 18px; }
+  .highlight-box .hl-label { font-size:11px; font-weight:700; color:var(--sky); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:5px; }
+  .exam-box { background:#fffbec; border:1.5px solid var(--gold); border-radius:12px; padding:13px 18px; }
+  .exam-box .exam-label { font-size:11px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:5px; }
+
+  /* ── CLINICAL IMAGE GRID ── */
+  .img-section-label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--mid); margin-bottom:8px; padding-bottom:4px; border-bottom:1.5px solid var(--pale); }
+  .img-grid { display:grid; gap:12px; }
+  .img-grid-2 { grid-template-columns:1fr 1fr; }
+  .img-grid-3 { grid-template-columns:1fr 1fr 1fr; }
+  .img-grid-4 { grid-template-columns:1fr 1fr 1fr 1fr; }
+  .img-card { border:1.5px solid var(--border); border-radius:11px; overflow:hidden; background:var(--off); box-shadow:var(--shadow2); display:flex; flex-direction:column; }
+  .img-card img { width:100%; object-fit:cover; display:block; background:#000; }
+  .img-card .img-h { height:180px; object-fit:contain; }
+  .img-card .img-sm { height:140px; background:#dce9f5; object-fit:cover; }
+  .img-card .img-lg { height:190px; }
+  .img-caption { padding:10px 12px; flex:1; display:flex; flex-direction:column; gap:4px; }
+  .img-caption strong { color:var(--dark); font-size:13.5px; display:block; }
+  .img-caption p { font-size:12px; color:var(--gray); line-height:1.4; margin:0; }
+  .img-source { font-size:10px; margin-top:4px; color:var(--sky); font-style:italic; }
+  .img-source a { color:var(--sky); text-decoration:underline; }
+  
+  .img-tag { display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:2px 7px; border-radius:10px; margin-bottom:4px; width:fit-content;}
+  .tag-clinical { background:#fde8e8; color:#8b1c1c; }
+  .tag-em { background:#d8f4e4; color:#0d5c2a; }
+
+  /* ── TITLE SLIDE SPECIFIC ── */
+  #s1 { background:linear-gradient(160deg, var(--navy) 0%, #0d2657 55%, #133a7a 100%); min-height:600px; border-radius:18px; overflow:hidden; position:relative; flex-direction:column; justify-content:space-between; padding:0; }
+  .title-content { padding:46px 52px 20px; position:relative; z-index:2; flex:1; }
+  .title-tag { display:inline-block; background:rgba(240,180,41,0.18); color:var(--gold2); font-size:11px; font-weight:700; letter-spacing:0.12em; padding:5px 14px; border-radius:20px; border:1px solid rgba(240,180,41,0.4); text-transform:uppercase; margin-bottom:26px; }
+  .title-main { font-family:'Playfair Display',serif; color:var(--white); font-size:36px; font-weight:900; line-height:1.15; margin-bottom:10px; text-shadow:0 2px 12px rgba(0,0,0,0.3); }
+  .title-sub { font-family:'Playfair Display',serif; color:var(--sky); font-size:17px; font-weight:400; margin-bottom:32px; font-style:italic; }
+  .title-divider { width:80px; height:3px; background:linear-gradient(90deg,var(--gold2),transparent); border-radius:2px; margin-bottom:28px; }
+  .presenter-block { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+  .presenter-avatar { width:50px; height:50px; border-radius:50%; background:linear-gradient(135deg,var(--sky),var(--mid)); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; color:var(--white); font-size:19px; font-weight:700; flex-shrink:0; box-shadow:0 0 0 3px rgba(74,159,216,0.3); }
+  .presenter-info .name { color:var(--white); font-size:16px; font-weight:700; }
+  .presenter-info .role { color:var(--sky); font-size:13px; margin-top:2px; }
+  .title-footer { background:rgba(255,255,255,0.05); border-top:1px solid rgba(74,159,216,0.2); padding:13px 52px; display:flex; align-items:center; justify-content:space-between; position:relative; z-index:2; }
+  .footer-item { color:rgba(255,255,255,0.55); font-size:12px; }
+  .footer-item strong { color:rgba(255,255,255,0.8); }
+  .virus-art { position:absolute; right:44px; top:50%; transform:translateY(-50%); opacity:0.07; z-index:1; }
+
+  /* ── FLOW ── */
+  .flow-row { display:flex; align-items:center; flex-wrap:wrap; gap:4px; }
+  .flow-step { background:var(--pale2); border:1.5px solid var(--mid); border-radius:10px; padding:9px 12px; font-size:12px; font-weight:600; color:var(--navy2); text-align:center; min-width:90px; }
+  .flow-arrow { color:var(--mid); font-size:20px; padding:0 4px; line-height:1; }
+
+  /* ── VIVA ── */
+  .viva-item { border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:9px; }
+  .viva-q { background:var(--navy2); color:var(--white); padding:11px 15px; font-size:13.5px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center; user-select:none; }
+  .viva-q:hover { background:var(--blue); }
+  .viva-a { display:none; background:var(--pale2); padding:13px 16px; font-size:13.5px; color:var(--dark); line-height:1.6; border-top:1px solid var(--border); }
+  .viva-a.open { display:block; }
+  .viva-arrow { transition:transform 0.2s; }
+  .viva-arrow.open { transform:rotate(180deg); }
+
+  /* ── SUMMARY ── */
+  .summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .sum-card { background:var(--off); border:1px solid var(--border); border-radius:10px; padding:13px 15px; position:relative; overflow:hidden; }
+  .sum-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; }
+  .sum-card.sc1::before { background:var(--mid); }
+  .sum-card.sc2::before { background:var(--gold); }
+  .sum-card.sc3::before { background:var(--red); }
+  .sum-card.sc4::before { background:var(--green); }
+  .sum-num { font-size:28px; font-weight:900; font-family:'Playfair Display',serif; opacity:0.08; position:absolute; top:4px; right:9px; }
+  .sum-label { font-size:11.5px; text-transform:uppercase; font-weight:700; letter-spacing:0.08em; margin-bottom:5px; }
+  .sc1 .sum-label { color:var(--mid); }
+  .sc2 .sum-label { color:var(--gold); }
+  .sc3 .sum-label { color:var(--red); }
+  .sc4 .sum-label { color:var(--green); }
+
+  /* ── MNEMONIC ── */
+  .mnemonic-box { background:linear-gradient(135deg,#0a1628,#112244); border-radius:14px; padding:16px 22px; color:var(--white); }
+  .mnemonic-box .mn-label { color:var(--gold2); font-size:11px; text-transform:uppercase; font-weight:700; letter-spacing:0.1em; margin-bottom:7px; }
+  .mn-grid { display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; }
+  .mn-item { text-align:center; }
+  .mn-letter { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; color:var(--gold2); line-height:1; }
+  .mn-word { font-size:10.5px; color:rgba(255,255,255,0.65); margin-top:2px; }
+
+  /* ── STRUCT ── */
+  .struct-wrap { display:flex; gap:24px; align-items:flex-start; }
+
+  /* ── THANK YOU ── */
+  #thankyou { background:linear-gradient(160deg,var(--navy),#0d2657 60%,#133a7a); border-radius:18px; overflow:hidden; min-height:600px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:60px 52px; position:relative; }
+  #thankyou .ty-main { font-family:'Playfair Display',serif; color:var(--white); font-size:52px; font-weight:900; text-shadow:0 2px 16px rgba(0,0,0,0.4); margin-bottom:10px; }
+  #thankyou .ty-sub { color:var(--sky); font-size:17px; margin-bottom:32px; font-style:italic; }
+  .ref-chip { display:inline-flex; align-items:center; gap:5px; background:rgba(255,255,255,0.08); border:1px solid rgba(74,159,216,0.3); color:var(--sky); font-size:12px; padding:5px 13px; border-radius:20px; margin:3px; }
+
+  /* ── NAV ── */
+  #slide-nav { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); display:flex; gap:10px; z-index:999; }
+  .sn-btn { background:rgba(10,22,40,0.92); color:var(--sky); border:1px solid rgba(74,159,216,0.4); border-radius:8px; padding:8px 22px; font-size:14px; font-weight:700; cursor:pointer; font-family:'Source Sans 3',sans-serif; transition:all 0.2s; backdrop-filter:blur(6px); }
+  .sn-btn:hover { background:rgba(74,159,216,0.2); }
+  .progress-bar { position:fixed; top:52px; left:0; height:3px; z-index:999; background:linear-gradient(90deg,var(--sky),var(--gold2)); transition:width 0.3s; }
+
+  @media(max-width:680px){
+    .img-grid-3, .img-grid-4 { grid-template-columns:1fr 1fr; }
+    .img-grid-2 { grid-template-columns:1fr; }
+    .card-row { flex-direction:column; }
+    .summary-grid { grid-template-columns:1fr; }
+    .struct-wrap { flex-direction:column; }
+    .slide-body { padding:18px 16px; }
+    .slide-header { padding:15px 18px; }
+    .title-content { padding:30px 20px 16px; }
+    .title-footer { flex-direction:column; gap:5px; align-items:flex-start; padding:12px 20px; }
+    .title-main { font-size:26px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="navbar">
+  <span id="nav-title">Poxvirus Presentation — MBBS Microbiology</span>
+  <div id="nav-controls">
+    <span id="slide-counter">1 / 20</span>
+    <button class="nav-btn" onclick="prevSlide()">&#8592; Prev</button>
+    <button class="nav-btn" onclick="nextSlide()">Next &#8594;</button>
+  </div>
+</div>
+<div class="progress-bar" id="pbar"></div>
+
+<div id="slideshow">
+
+<div class="slide active" id="s1" style="flex-direction:column;justify-content:space-between;display:flex;">
+  <svg class="virus-art" width="300" height="300" viewBox="0 0 300 300" fill="none">
+    <circle cx="150" cy="150" r="75" stroke="white" stroke-width="2"/>
+    <circle cx="150" cy="150" r="52" stroke="white" stroke-width="1.5"/>
+    <circle cx="150" cy="150" r="28" stroke="white" stroke-width="1"/>
+    <line x1="150" y1="75" x2="150" y2="54" stroke="white" stroke-width="2"/><circle cx="150" cy="48" r="5" fill="white"/>
+    <line x1="203" y1="97" x2="217" y2="83" stroke="white" stroke-width="2"/><circle cx="223" cy="77" r="5" fill="white"/>
+    <line x1="225" y1="150" x2="246" y2="150" stroke="white" stroke-width="2"/><circle cx="252" cy="150" r="5" fill="white"/>
+    <line x1="203" y1="203" x2="217" y2="217" stroke="white" stroke-width="2"/><circle cx="223" cy="223" r="5" fill="white"/>
+    <line x1="150" y1="225" x2="150" y2="246" stroke="white" stroke-width="2"/><circle cx="150" cy="252" r="5" fill="white"/>
+    <line x1="97" y1="203" x2="83" y2="217" stroke="white" stroke-width="2"/><circle cx="77" cy="223" r="5" fill="white"/>
+    <line x1="75" y1="150" x2="54" y2="150" stroke="white" stroke-width="2"/><circle cx="48" cy="150" r="5" fill="white"/>
+    <line x1="97" y1="97" x2="83" y2="83" stroke="white" stroke-width="2"/><circle cx="77" cy="77" r="5" fill="white"/>
+  </svg>
+  <div class="title-content">
+    <div class="title-tag">MBBS 2nd Year · Microbiology Seminar</div>
+    <div class="title-main">Classification &amp;<br/>Morphology of<br/>Poxviruses</div>
+    <div class="title-sub">Family Poxviridae — Structure, Genetics &amp; Clinical Relevance</div>
+    <div class="title-divider"></div>
+    <div class="presenter-block">
+      <div class="presenter-avatar">SR</div>
+      <div class="presenter-info">
+        <div class="name">Syrpai Ryngksai</div>
+        <div class="role">MBBS 2nd Year &nbsp;|&nbsp; Microbiology</div>
+      </div>
+    </div>
+  </div>
+  <div class="title-footer">
+    <div class="footer-item"><strong>Topic:</strong> Poxvirus — Classification &amp; Morphology</div>
+    <div class="footer-item"><strong>Subject:</strong> Medical Microbiology &amp; Immunology</div>
+    <div class="footer-item"><strong>Year:</strong> 2nd MBBS Professional</div>
+  </div>
+</div>
+
+<div class="slide" id="s2">
+  <div class="slide-header"><div class="slide-num">SLIDE 02</div><div class="slide-title">Introduction to Poxviruses</div></div>
+  <div class="slide-body">
+    <div class="blue-card">
+      <div style="font-size:11.5px;text-transform:uppercase;font-weight:700;color:var(--mid);letter-spacing:.07em;margin-bottom:5px;">Definition</div>
+      <p>Poxviruses are <strong>large, complex, double-stranded DNA viruses</strong> belonging to the family <em>Poxviridae</em>. They are the <strong>largest animal viruses</strong> visible under light microscopy and uniquely replicate entirely within the <strong>cytoplasm</strong> of host cells.</p>
+    </div>
+    <div class="card-row">
+      <div class="card">
+        <h3>🔬 General Characteristics</h3>
+        <ul>
+          <li>Largest viruses infecting humans (<strong>200–400 nm</strong>)</li>
+          <li>Brick-shaped or ovoid morphology</li>
+          <li>Complex internal structure (multilayered)</li>
+          <li>dsDNA genome — <strong>190–260 kbp</strong></li>
+          <li>Encode own <strong>DNA-dependent RNA polymerase</strong></li>
+          <li><strong>Cytoplasmic replication</strong> — unique among DNA viruses</li>
+          <li>Produce vesiculopustular skin lesions ("poxes")</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🏥 Medical Importance</h3>
+        <ul>
+          <li><strong>Smallpox</strong> — eradicated 1980; historically killed ~300 million in 20th century</li>
+          <li><strong>Monkeypox</strong> — re-emerging zoonosis (WHO PHEIC 2022, 2024)</li>
+          <li><strong>Molluscum contagiosum</strong> — common in children &amp; HIV patients</li>
+          <li><strong>Vaccinia</strong> — basis of world's first vaccine (Jenner, 1796)</li>
+          <li>Potential <strong>bioterrorism</strong> agent (variola)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exam-box">
+      <div class="exam-label">⭐ Core Exam Point</div>
+      <p>Poxviruses are the <strong>only DNA viruses that replicate in the cytoplasm</strong>. They carry their own RNA polymerase. This is a universal viva question — memorise it!</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s3">
+  <div class="slide-header"><div class="slide-num">SLIDE 03</div><div class="slide-title">Classification — Family Poxviridae</div></div>
+  <div class="slide-body">
+    <div class="highlight-box">
+      <div class="hl-label">Taxonomic Hierarchy</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge badge-blue">Order: Chitovirales</span><span style="color:var(--gray);">→</span>
+        <span class="badge badge-blue">Family: Poxviridae</span><span style="color:var(--gray);">→</span>
+        <span class="badge badge-blue">2 Subfamilies</span><span style="color:var(--gray);">→</span>
+        <span class="badge badge-blue">Multiple Genera</span>
+      </div>
+    </div>
+    <div class="card-row">
+      <div class="card" style="border-top:3px solid var(--mid);">
+        <h3>Subfamily: <em>Chordopoxvirinae</em> (vertebrates)</h3>
+        <ul style="font-size:13.5px;margin-top:8px;">
+          <li><strong>Orthopoxvirus</strong> — Variola, Vaccinia, Monkeypox, Cowpox, Camelpox</li>
+          <li><strong>Molluscipoxvirus</strong> — Molluscum contagiosum virus (MCV)</li>
+          <li><strong>Parapoxvirus</strong> — Orf virus, Pseudocowpox, Milker's nodule</li>
+          <li><strong>Avipoxvirus</strong> — Fowlpox (birds only)</li>
+          <li><strong>Capripoxvirus</strong> — Sheeppox, Goatpox, Lumpy skin disease</li>
+          <li><strong>Leporipoxvirus</strong> — Myxoma virus (rabbits)</li>
+          <li><strong>Suipoxvirus</strong> — Swinepox</li>
+          <li><strong>Yatapoxvirus</strong> — Tanapox, Yabapox</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gray);">
+        <h3>Subfamily: <em>Entomopoxvirinae</em> (insects only)</h3>
+        <p style="font-size:13px;color:var(--gray);margin:6px 0;">No medical relevance — infects beetles, moths, mosquitoes</p>
+        <div class="green-card" style="margin-top:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px;">Medically Important Genera (Human Pathogens)</div>
+          <span class="badge badge-red">Orthopoxvirus</span>
+          <span class="badge badge-blue">Molluscipoxvirus</span>
+          <span class="badge badge-green">Parapoxvirus</span>
+          <span class="badge badge-gold">Yatapoxvirus</span>
+        </div>
+        <div class="exam-box" style="margin-top:12px;">
+          <div class="exam-label">⭐ Mnemonic</div>
+          <p style="font-size:13px;"><strong>"Chordo = Chordates (vertebrates); Entomo = Entomology (insects)"</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s4">
+  <div class="slide-header"><div class="slide-num">SLIDE 04</div><div class="slide-title">Classification Table — Medically Important Poxviruses</div></div>
+  <div class="slide-body">
+    <table>
+      <thead><tr><th>Genus</th><th>Species</th><th>Host</th><th>Disease in Humans</th><th>Key Feature</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Orthopoxvirus</strong></td><td>Variola major/minor</td><td>Humans only</td><td>Smallpox (eradicated 1980)</td><td>30% mortality; bioterrorism concern</td></tr>
+        <tr><td><strong>Orthopoxvirus</strong></td><td>Vaccinia virus</td><td>Lab-adapted</td><td>Vaccine strain</td><td>Basis of smallpox eradication</td></tr>
+        <tr><td><strong>Orthopoxvirus</strong></td><td>Monkeypox virus</td><td>Rodents, primates</td><td>Mpox — pox + lymphadenopathy</td><td>WHO PHEIC 2022 &amp; 2024</td></tr>
+        <tr><td><strong>Orthopoxvirus</strong></td><td>Cowpox virus</td><td>Rodents, cats</td><td>Pustular lesions on hands</td><td>Jenner's original observation</td></tr>
+        <tr><td><strong>Molluscipoxvirus</strong></td><td>MCV (types 1–4)</td><td>Humans only</td><td>Molluscum contagiosum</td><td>Henderson–Patterson bodies</td></tr>
+        <tr><td><strong>Parapoxvirus</strong></td><td>Orf virus</td><td>Sheep, goats</td><td>Orf — nodule on hand</td><td>Criss-cross EM pattern</td></tr>
+        <tr><td><strong>Parapoxvirus</strong></td><td>Pseudocowpox</td><td>Cattle</td><td>Milker's nodule</td><td>Occupational — dairy workers</td></tr>
+        <tr><td><strong>Yatapoxvirus</strong></td><td>Tanapox virus</td><td>Primates, Africa</td><td>Tanapox — fever + nodules</td><td>Rare; Africa/travellers</td></tr>
+      </tbody>
+    </table>
+    <div class="mnemonic-box">
+      <div class="mn-label">🧠 Mnemonic — Orthopoxvirus members: "MVCCO"</div>
+      <div class="mn-grid">
+        <div class="mn-item"><div class="mn-letter">M</div><div class="mn-word">Monkeypox</div></div>
+        <div class="mn-item"><div class="mn-letter">V</div><div class="mn-word">Variola</div></div>
+        <div class="mn-item"><div class="mn-letter">C</div><div class="mn-word">Cowpox</div></div>
+        <div class="mn-item"><div class="mn-letter">C</div><div class="mn-word">Camelpox</div></div>
+        <div class="mn-item"><div class="mn-letter">O</div><div class="mn-word">+ Vaccinia</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s5">
+  <div class="slide-header"><div class="slide-num">SLIDE 05</div><div class="slide-title">Morphology — Size, Shape &amp; Symmetry</div></div>
+  <div class="slide-body">
+    <div class="card-row">
+      <div class="card" style="flex:1.2;">
+        <h2>Physical Dimensions</h2>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Size</td><td><strong>200–400 × 200–300 nm</strong></td></tr>
+            <tr><td>Shape</td><td><strong>Brick-shaped / Ovoid</strong></td></tr>
+            <tr><td>Symmetry</td><td><strong>Complex</strong> (not icosahedral, not helical)</td></tr>
+            <tr><td>Envelope</td><td><strong>Present</strong> (enveloped virus)</td></tr>
+            <tr><td>Nucleic acid</td><td><strong>Linear dsDNA, ~190–260 kbp</strong></td></tr>
+            <tr><td>Genome ends</td><td>Covalently closed hairpin loops</td></tr>
+            <tr><td>Visible under LM</td><td>Yes — as <strong>Paschen bodies</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:0.8;display:flex;flex-direction:column;gap:12px;">
+        <div class="card">
+          <h2>Symmetry Comparison</h2>
+          <ul style="margin-top:8px;font-size:13.5px;">
+            <li><span class="badge badge-gray">Icosahedral</span> — Adenovirus, Poliovirus</li>
+            <li><span class="badge badge-gray">Helical</span> — Influenza, TMV</li>
+            <li><span class="badge badge-red">Complex</span> — <strong>Poxviruses (unique!)</strong></li>
+          </ul>
+        </div>
+        <div class="exam-box">
+          <div class="exam-label">⭐ Key Point</div>
+          <p style="font-size:13px;">Largest medically important human virus = <strong>Poxvirus</strong>. Complex symmetry = no icosahedral capsid. Must know for viva!</p>
+        </div>
+      </div>
+    </div>
+    <div class="mnemonic-box">
+      <div class="mn-label">🧠 Mnemonic — "B-D-C-E-C"</div>
+      <div class="mn-grid">
+        <div class="mn-item"><div class="mn-letter">B</div><div class="mn-word">Brick-shaped</div></div>
+        <div class="mn-item"><div class="mn-letter">D</div><div class="mn-word">dsDNA</div></div>
+        <div class="mn-item"><div class="mn-letter">C</div><div class="mn-word">Cytoplasmic</div></div>
+        <div class="mn-item"><div class="mn-letter">E</div><div class="mn-word">Enveloped</div></div>
+        <div class="mn-item"><div class="mn-letter">C</div><div class="mn-word">Complex symmetry</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s6">
+  <div class="slide-header"><div class="slide-num">SLIDE 06</div><div class="slide-title">Morphology — Internal Structure (Labeled Diagram)</div></div>
+  <div class="slide-body">
+    <div class="struct-wrap">
+      <div>
+        <svg width="410" height="315" viewBox="0 0 410 315" xmlns="http://www.w3.org/2000/svg" style="border-radius:12px;border:1px solid var(--border);">
+          <rect width="410" height="315" fill="#eaf4fb" rx="12"/>
+          <ellipse cx="205" cy="157" rx="165" ry="126" fill="#c8e6f7" stroke="#2a6db5" stroke-width="3"/>
+          <ellipse cx="205" cy="157" rx="156" ry="117" fill="none" stroke="#4a9fd8" stroke-width="2" stroke-dasharray="8 5"/>
+          <ellipse cx="205" cy="157" rx="136" ry="102" fill="#b8daf5" stroke="#1a4a8a" stroke-width="2"/>
+          <ellipse cx="122" cy="157" rx="44" ry="58" fill="#f0b429" stroke="#c8960a" stroke-width="1.5" opacity="0.75"/>
+          <ellipse cx="288" cy="157" rx="44" ry="58" fill="#f0b429" stroke="#c8960a" stroke-width="1.5" opacity="0.75"/>
+          <ellipse cx="205" cy="157" rx="78" ry="53" fill="#1a4a8a" stroke="#0a1628" stroke-width="2"/>
+          <ellipse cx="205" cy="157" rx="68" ry="43" fill="#112244" stroke="#4a9fd8" stroke-width="1.5"/>
+          <path d="M172 148 Q182 143 192 153 Q202 163 212 153 Q222 143 232 153 Q237 156 242 153" stroke="#4a9fd8" stroke-width="1.5" fill="none"/>
+          <path d="M172 158 Q182 153 192 163 Q202 173 212 163 Q222 153 232 163 Q237 166 242 163" stroke="#4a9fd8" stroke-width="1.5" fill="none"/>
+          <text x="205" y="190" font-family="Source Sans 3,sans-serif" font-size="11" fill="#4a9fd8" font-weight="700" text-anchor="middle">CORE (dsDNA + RNA pol)</text>
+          <line x1="205" y1="117" x2="205" y2="58" stroke="#1a4a8a" stroke-width="1.2"/>
+          <text x="205" y="50" font-size="11" font-family="Source Sans 3,sans-serif" fill="#1a4a8a" font-weight="700" text-anchor="middle">Biconcave core</text>
+          <text x="205" y="61" font-size="9.5" font-family="Source Sans 3,sans-serif" fill="#7a8fa6" text-anchor="middle">(dumbbell-shaped)</text>
+          <line x1="80" y1="137" x2="32" y2="98" stroke="#1a4a8a" stroke-width="1.2"/>
+          <text x="4" y="91" font-size="10.5" font-family="Source Sans 3,sans-serif" fill="#c8960a" font-weight="700">Lateral</text>
+          <text x="4" y="103" font-size="10.5" font-family="Source Sans 3,sans-serif" fill="#c8960a" font-weight="700">bodies</text>
+          <line x1="59" y1="192" x2="28" y2="228" stroke="#1a4a8a" stroke-width="1.2"/>
+          <text x="0" y="240" font-size="9.5" font-family="Source Sans 3,sans-serif" fill="#1a4a8a" font-weight="700">Surface tubular</text>
+          <text x="0" y="251" font-size="9.5" font-family="Source Sans 3,sans-serif" fill="#1a4a8a" font-weight="700">filaments/ridges</text>
+          <line x1="360" y1="78" x2="332" y2="93" stroke="#1a4a8a" stroke-width="1.2"/>
+          <text x="362" y="72" font-size="10.5" font-family="Source Sans 3,sans-serif" fill="#1a4a8a" font-weight="700">Outer envelope</text>
+          <text x="362" y="83" font-size="9" font-family="Source Sans 3,sans-serif" fill="#7a8fa6">(host-derived)</text>
+          <line x1="342" y1="198" x2="376" y2="232" stroke="#1a4a8a" stroke-width="1.2"/>
+          <text x="352" y="244" font-size="9.5" font-family="Source Sans 3,sans-serif" fill="#1a4a8a" font-weight="700">Palisade layer</text>
+          <text x="352" y="255" font-size="9" font-family="Source Sans 3,sans-serif" fill="#7a8fa6">(inner membrane)</text>
+          <line x1="20" y1="300" x2="110" y2="300" stroke="#7a8fa6" stroke-width="2"/>
+          <line x1="20" y1="295" x2="20" y2="305" stroke="#7a8fa6" stroke-width="1.5"/>
+          <line x1="110" y1="295" x2="110" y2="305" stroke="#7a8fa6" stroke-width="1.5"/>
+          <text x="65" y="312" font-size="9.5" font-family="Source Sans 3,sans-serif" fill="#7a8fa6" text-anchor="middle">≈ 200–400 nm</text>
+        </svg>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <h2>Structural Components</h2>
+        <ul style="font-size:13.5px;">
+          <li><strong>Outer Envelope:</strong> Host cell membrane-derived; contains viral glycoproteins; present in EEV form only</li>
+          <li><strong>Surface Tubular Filaments:</strong> Irregular ridges characteristic on EM; not icosahedral</li>
+          <li><strong>Palisade Layer (Inner Membrane):</strong> Rigid protein layer; structural support</li>
+          <li><strong>Lateral Bodies:</strong> Proteinaceous masses in core concavities; contain enzymes; function unclear</li>
+          <li><strong>Biconcave Core:</strong> Dumbbell-shaped; contains dsDNA + RNA polymerase + replication enzymes</li>
+        </ul>
+        <div class="blue-card">
+          <div style="font-size:12px;font-weight:700;color:var(--mid);margin-bottom:4px;">Two Viral Particle Forms</div>
+          <p style="font-size:13px;"><strong>IMV</strong> — Intracellular Mature Virion (single membrane; cell-to-cell)<br/><strong>EEV</strong> — Extracellular Enveloped Virion (extra membranes; long-range spread)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s7">
+  <div class="slide-header"><div class="slide-num">SLIDE 07</div><div class="slide-title">Genome Characteristics</div></div>
+  <div class="slide-body">
+    <div class="card-row">
+      <div class="card" style="flex:1.3;">
+        <h2>Genome Structure</h2>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Type</td><td><strong>Linear double-stranded DNA (dsDNA)</strong></td></tr>
+            <tr><td>Size</td><td><strong>130–375 kbp</strong> (varies by genus)</td></tr>
+            <tr><td>Variola virus</td><td>~186 kbp; ~187 ORFs</td></tr>
+            <tr><td>Vaccinia virus</td><td>~192 kbp; ~200 ORFs</td></tr>
+            <tr><td>Ends</td><td><strong>Covalently closed hairpin loops</strong></td></tr>
+            <tr><td>Inverted Terminal Repeats (ITRs)</td><td>Present at both ends</td></tr>
+            <tr><td>ORFs</td><td>~150–200 open reading frames</td></tr>
+            <tr><td>Strands</td><td>Both strands encode proteins</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
+        <div class="blue-card">
+          <h3 style="margin-bottom:6px;">Hairpin Loop Ends</h3>
+          <p style="font-size:13px;">The ends of the poxvirus genome form <strong>covalently closed hairpin loops</strong>. This means the two strands are joined at both ends, forming a circular appearance when denatured. This structural feature allows cytoplasmic replication without chromosomal integration.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:6px;">Viral Enzymes Encoded</h3>
+          <ul style="font-size:13px;">
+            <li>DNA-dependent <strong>RNA polymerase</strong> (unique!)</li>
+            <li>mRNA capping enzymes</li>
+            <li>mRNA methylating enzymes</li>
+            <li>Poly-A polymerase</li>
+            <li>DNA polymerase</li>
+            <li>Thymidine kinase</li>
+            <li>Serine protease</li>
+          </ul>
+        </div>
+        <div class="exam-box">
+          <div class="exam-label">⭐ Exam Focus</div>
+          <p style="font-size:13px;">Because poxviruses encode their own RNA polymerase, they can transcribe mRNA in the cytoplasm without entering the nucleus. <strong>This is the reason for cytoplasmic replication</strong> — a unique feature among DNA viruses.</p>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <div class="hl-label">Protein Complexity</div>
+      <p style="font-size:14px;">Poxviruses encode <strong>≥100 structural proteins</strong> and many non-structural immunomodulatory proteins. These include proteins that inhibit interferon signalling, complement activation, and cytokine responses — contributing to immune evasion and pathogenicity.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s8">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 08</div>
+    <div class="slide-title">Electron Microscopy Appearance — Real Poxvirus Images</div>
+  </div>
+  <div class="slide-body">
+    
+    <div class="card">
+      <div class="img-section-label">Transmission Electron Microscopy (TEM) Registry</div>
+      <div class="img-grid img-grid-3">
+        
+        <div class="img-card">
+          <img class="img-h" src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Smallpox_virus_virions_TEM_PHIL_1849.jpg" alt="Variola Virus TEM">
+          <div class="img-caption">
+            <span class="img-tag tag-em">TEM / 184,000x</span>
+            <strong>Variola (Smallpox) Virions</strong>
+            <p>Negative-stained micrograph showing characteristic large, brick-shaped intracellular mature virions (IMV) with signature surface tubules.</p>
+            <div class="img-source">Source: <a href="https://commons.wikimedia.org/wiki/File:Smallpox_virus_virions_TEM_PHIL_1849.jpg" target="_blank">CDC / Dr. Fred Murphy</a></div>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img class="img-h" src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Monkeypox_virus_TEM_PHIL_22664.jpg" alt="Mpox Virus TEM">
+          <div class="img-caption">
+            <span class="img-tag tag-em">TEM / Ultrastructure</span>
+            <strong>Mpox (Monkeypox) Virus</strong>
+            <p>Thin-section electron micrograph captured during viral assembly in the host cytoplasm, highlighting the oval-to-brick outline.</p>
+            <div class="img-source">Source: <a href="https://commons.wikimedia.org/wiki/File:Monkeypox_virus_TEM_PHIL_22664.jpg" target="_blank">CDC / Cynthia S. Goldsmith</a></div>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img class="img-h" src="https://upload.wikimedia.org/wikipedia/commons/6/66/Vaccinia_virus_EM_1643-99.jpg" alt="Vaccinia Virus TEM">
+          <div class="img-caption">
+            <span class="img-tag tag-em">TEM / Morphology</span>
+            <strong>Vaccinia Virus Particle</strong>
+            <p>Detailed view showcasing the outer complex membrane structure wrapping around the classic dumbbell-shaped central core.</p>
+            <div class="img-source">Source: <a href="https://commons.wikimedia.org/wiki/File:Vaccinia_virus_EM_1643-99.jpg" target="_blank">CDC / Public Health Image Library</a></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="card-row" style="margin-top:6px;">
+      <div class="blue-card" style="flex:1;">
+        <h3>What to See on EM</h3>
+        <ul style="font-size:14px;">
+          <li><strong>Shape:</strong> Brick-shaped / ovoid</li>
+          <li><strong>Size:</strong> ~200–400 nm (largest animal virus visible on EM)</li>
+          <li><strong>Surface:</strong> Irregular tubular filaments / ridges</li>
+          <li><strong>Core:</strong> Dumbbell/biconcave dense structure</li>
+          <li><strong>Lateral bodies:</strong> Pale areas flanking core</li>
+        </ul>
+      </div>
+      <div class="exam-box" style="flex:1;">
+        <div class="exam-label">⭐ EM Distinction Points</div>
+        <ul style="font-size:13px;">
+          <li><strong>Parapoxvirus (Orf)</strong> has distinctive criss-cross surface filament pattern — differentiates from Orthopoxvirus</li>
+          <li><strong>Molluscum contagiosum</strong> virus: ovoid, 200–300 nm, not brick-shaped</li>
+          <li>All poxviruses: NO icosahedral capsid — complex symmetry only</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s9">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 09</div>
+    <div class="slide-title">Replication Cycle — Unique Features</div>
+  </div>
+  <div class="slide-body">
+    <div class="exam-box" style="margin-bottom:4px;">
+      <div class="exam-label">⭐ Core Concept — Cytoplasmic Replication</div>
+      <p>Poxviruses are the <strong>only DNA viruses that replicate entirely in the cytoplasm</strong>. This is possible because they carry their own RNA polymerase inside the virion. The host nucleus is NOT required.</p>
+    </div>
+    <div class="flow-row" style="margin:8px 0;flex-wrap:wrap;gap:4px;">
+      <div class="flow-step" style="font-size:12px;min-width:90px;">1. Attachment<br/><span style="font-weight:400;color:var(--gray);">Surface receptors</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="font-size:12px;min-width:90px;">2. Entry<br/><span style="font-weight:400;color:var(--gray);">Fusion/endocytosis</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="font-size:12px;min-width:90px;">3. Early Uncoating<br/><span style="font-weight:400;color:var(--gray);">Core released</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="font-size:12px;min-width:90px;">4. Early mRNA<br/><span style="font-weight:400;color:var(--gray);">Viral RNA pol</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="font-size:12px;min-width:90px;">5. Late Uncoating<br/><span style="font-weight:400;color:var(--gray);">DNA exposed</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="font-size:12px;min-width:90px;">6. DNA Replication<br/><span style="font-weight:400;color:var(--gray);">Cytoplasm (factories)</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="font-size:12px;min-width:90px;">7. Assembly<br/><span style="font-weight:400;color:var(--gray);">IMV formation</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="font-size:12px;min-width:90px;">8. Release<br/><span style="font-weight:400;color:var(--gray);">EEV egress</span></div>
+    </div>
+    <div class="card-row">
+      <div class="card">
+        <h3>Viral Factories (Guarnieri Bodies)</h3>
+        <ul style="font-size:14px;">
+          <li>DNA replication occurs in cytoplasmic <strong>"factories"</strong></li>
+          <li>Seen as <strong>Guarnieri bodies</strong> in histology (eosinophilic inclusions)</li>
+          <li>Located in the cytoplasm near nucleus</li>
+          <li>Contain viral DNA, enzymes, structural proteins</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Three Phases of Transcription</h3>
+        <ul style="font-size:14px;">
+          <li><strong>Immediate early (IE):</strong> Transcription factors, immune evasion genes</li>
+          <li><strong>Early:</strong> DNA replication enzymes, immune modulators</li>
+          <li><strong>Late:</strong> Structural proteins, virion assembly</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-row">
+      <div class="blue-card" style="flex:1;">
+        <h3>Unique vs. Other DNA Viruses</h3>
+        <table style="margin-top:6px;font-size:13px;">
+          <thead><tr><th>Feature</th><th>Poxvirus</th><th>Herpesvirus</th><th>Adenovirus</th></tr></thead>
+          <tbody>
+            <tr><td>Replication site</td><td><strong>Cytoplasm</strong></td><td>Nucleus</td><td>Nucleus</td></tr>
+            <tr><td>Own RNA pol</td><td><strong>Yes</strong></td><td>No</td><td>No</td></tr>
+            <tr><td>Genome</td><td>dsDNA linear</td><td>dsDNA linear</td><td>dsDNA linear</td></tr>
+            <tr><td>Envelope</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s10">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 10</div>
+    <div class="slide-title">Human Disease — Smallpox (Variola)</div>
+  </div>
+  <div class="slide-body">
+    <div class="card-row">
+      <div class="card" style="flex:1.2;">
+        <h2>Smallpox — Key Facts</h2>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Causative agent</td><td><strong>Variola major</strong> (severe) / <em>Variola minor</em> (alastrim)</td></tr>
+            <tr><td>Transmission</td><td>Respiratory droplets, direct contact with lesions</td></tr>
+            <tr><td>Incubation</td><td><strong>7–19 days</strong> (avg 10–12 days)</td></tr>
+            <tr><td>Mortality</td><td><strong>Variola major: 20–30%</strong>; minor: &lt;1%</td></tr>
+            <tr><td>Rash character</td><td><strong>Centrifugal</strong> — more on face/extremities; all lesions in <em>same stage</em></td></tr>
+            <tr><td>Lesion type</td><td>Deep-seated, firm, round, umbilicated pustules</td></tr>
+            <tr><td>Eradication</td><td><strong>1980</strong> — declared eradicated by WHO</td></tr>
+            <tr><td>Repository</td><td>CDC Atlanta (USA) &amp; VECTOR (Russia)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <div class="img-card" style="min-width:unset;">
+          <img class="img-sm" src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Child_with_Smallpox.jpg" alt="Smallpox clinical presentation on face">
+          <div class="img-caption">
+            <span class="img-tag tag-clinical">Clinical Presentation</span>
+            <strong>Variola Major Eruptions</strong> 
+            <p>Classic synchronous centrifugal rash heavily distributed across the face.</p>
+            <div class="img-source">📷 <a href="https://commons.wikimedia.org/wiki/File:Child_with_Smallpox.jpg" target="_blank">Wikimedia Commons — CDC/PHIL</a></div>
+          </div>
+        </div>
+        <div class="red-card">
+          <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:4px;">Smallpox vs Chickenpox</div>
+          <table style="font-size:12px;">
+            <thead><tr><th>Feature</th><th>Smallpox</th><th>Chickenpox</th></tr></thead>
+            <tbody>
+              <tr><td>Distribution</td><td>Centrifugal</td><td>Centripetal</td></tr>
+              <tr><td>Stage</td><td>All same stage</td><td>Mixed stages</td></tr>
+              <tr><td>Lesion depth</td><td>Deep, firm</td><td>Superficial</td></tr>
+              <tr><td>Palms/Soles</td><td>Yes</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="exam-box">
+      <div class="exam-label">⭐ Bioterrorism Concern</div>
+      <p style="font-size:13px;">Variola virus is a <strong>Category A bioterrorism agent</strong>. With vaccination discontinued, a large proportion of the global population lacks immunity. Post-eradication, only 2 WHO-authorized repositories retain live virus samples.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s11">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 11</div>
+    <div class="slide-title">Human Disease — Monkeypox (Mpox)</div>
+  </div>
+  <div class="slide-body">
+    <div class="card-row">
+      <div class="card" style="flex:1.2;">
+        <h2>Mpox — Key Facts</h2>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Agent</td><td><strong>Monkeypox virus (MPXV)</strong> — Orthopoxvirus</td></tr>
+            <tr><td>Clades</td><td><strong>Clade I</strong> (Congo Basin — 10% mortality) / <strong>Clade II</strong> (West Africa — 1–3% mortality)</td></tr>
+            <tr><td>Reservoir</td><td>Rodents (Gambian pouched rat, rope squirrel)</td></tr>
+            <tr><td>Transmission</td><td>Direct contact (skin-to-skin, sexual), respiratory, zoonotic</td></tr>
+            <tr><td>Incubation</td><td><strong>5–21 days</strong></td></tr>
+            <tr><td>Key feature</td><td><strong>Lymphadenopathy</strong> (distinguishes from smallpox)</td></tr>
+            <tr><td>Rash</td><td>Centrifugal; deep-seated; face, trunk, palms, soles, genitals</td></tr>
+            <tr><td>WHO PHEIC</td><td>July 2022 (Clade IIb outbreak) &amp; August 2024 (Clade Ib)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <div class="img-card" style="min-width:unset;">
+          <img class="img-sm" src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Monkeypox_lesions_on_human_skin.jpg" alt="Mpox skin lesions">
+          <div class="img-caption">
+            <span class="img-tag tag-clinical">Clinical Diagnosis</span>
+            <strong>Mpox Lesions</strong> 
+            <p>Showing localized skin eruptions with central umbilication (dimpling).</p>
+            <div class="img-source">📷 <a href="https://commons.wikimedia.org/wiki/File:Monkeypox_lesions_on_human_skin.jpg" target="_blank">UKHSA / Wikimedia Commons</a></div>
+          </div>
+        </div>
+        <div class="green-card">
+          <h3 style="margin-bottom:6px;">Mpox vs Smallpox — Key Differences</h3>
+          <ul style="font-size:13px;">
+            <li>Mpox: <strong>lymphadenopathy present</strong>; Smallpox: absent</li>
+            <li>Mpox: zoonotic; Smallpox: human-only</li>
+            <li>Mpox: lower mortality (1–10%)</li>
+            <li>Mpox: milder systemic illness</li>
+            <li>Mpox: NOT eradicated</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:4px;">
+      <div class="hl-label">Treatment &amp; Prevention</div>
+      <p style="font-size:14px;"><strong>Tecovirimat (TPOXX)</strong> — antiviral approved for Mpox/Smallpox treatment. <strong>JYNNEOS vaccine</strong> (Modified Vaccinia Ankara) — approved for Mpox prevention. Smallpox vaccine (Vaccinia) also provides cross-protection.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s12">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 12</div>
+    <div class="slide-title">Human Disease — Molluscum Contagiosum</div>
+  </div>
+  <div class="slide-body">
+    <div class="card-row">
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <div class="img-card" style="min-width:unset;">
+          <img class="img-sm" src="https://upload.wikimedia.org/wikipedia/commons/d/da/Molluscum_contagiosum_2019-10-18.jpg" alt="Molluscum contagiosum lesions">
+          <div class="img-caption">
+            <span class="img-tag tag-clinical">Clinical Form</span>
+            <strong>Molluscum contagiosum</strong> 
+            <p>Pearly, umbilicated papules with central depression.</p>
+            <div class="img-source">📷 <a href="https://commons.wikimedia.org/wiki/File:Molluscum_contagiosum_2019-10-18.jpg" target="_blank">Dr. Evan Morrison / Wikimedia</a></div>
+          </div>
+        </div>
+        <div class="img-card" style="min-width:unset;">
+          <img class="img-sm" style="height:120px;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Henderson%E2%80%93Patterson_bodies.jpg/320px-Henderson%E2%80%93Patterson_bodies.jpg" alt="Henderson-Patterson bodies histology" onerror="this.style.background='#fef3cd';"/>
+          <div class="img-caption">
+            <span class="img-tag" style="background:#d0e8f9;color:#0a4080;">Histology</span>
+            <strong>Henderson–Patterson Bodies</strong> 
+            <p>Eosinophilic intracytoplasmic inclusion bodies in epidermis.</p>
+            <div class="img-source">📷 <a href="https://commons.wikimedia.org/wiki/File:Henderson%E2%80%93Patterson_bodies.jpg" target="_blank">Wikimedia Commons</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="flex:1.4;">
+        <h2>Molluscum Contagiosum — Key Facts</h2>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Agent</td><td><strong>Molluscum contagiosum virus (MCV)</strong> — Molluscipoxvirus</td></tr>
+            <tr><td>Subtypes</td><td>MCV-1 (most common), MCV-2 (STI, adults), MCV-3, MCV-4</td></tr>
+            <tr><td>Host</td><td>Humans only (no animal reservoir)</td></tr>
+            <tr><td>Transmission</td><td>Skin-to-skin contact, sexual (adults), fomites, swimming pools</td></tr>
+            <tr><td>Lesion</td><td>Pearly, dome-shaped, umbilicated papules (2–5 mm)</td></tr>
+            <tr><td>Histology</td><td><strong>Henderson–Patterson bodies</strong> (intracytoplasmic inclusions)</td></tr>
+            <tr><td>Diagnosis</td><td>Clinical appearance; H&amp;E stain; PCR</td></tr>
+            <tr><td>Treatment</td><td>Self-limiting in immunocompetent; Curettage, cryotherapy, or imiquimod</td></tr>
+            <tr><td>Immunocompromised</td><td>Widespread, giant, treatment-resistant lesions</td></tr>
+          </tbody>
+        </table>
+        <div class="exam-box" style="margin-top:10px;">
+          <div class="exam-label">⭐ Classic Viva Point</div>
+          <p style="font-size:13px;"><strong>Henderson–Patterson bodies</strong> = molluscum bodies = intracytoplasmic eosinophilic inclusions that push the nucleus to the periphery of epidermal cells. Pathognomonic finding on histology/smear.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s13">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 13</div>
+    <div class="slide-title">Other Poxvirus Diseases — Orf, Cowpox, Tanapox</div>
+  </div>
+  <div class="slide-body">
+    <div class="card-row" style="align-items:flex-start;">
+      <div class="card" style="flex:1;">
+        <h3 style="color:var(--green);">🐑 Orf Virus (Ecthyma Contagiosum)</h3>
+        <ul style="font-size:14px;margin-top:8px;">
+          <li><strong>Genus:</strong> Parapoxvirus</li>
+          <li><strong>Host:</strong> Sheep, goats → humans (zoonosis)</li>
+          <li><strong>At-risk:</strong> Shepherds, farmers, veterinarians, abattoir workers</li>
+          <li><strong>Lesion:</strong> Single painful pustule/nodule on hand/finger</li>
+          <li><strong>Stages (6):</strong> Maculopapular → target → acute weeping → regenerative → papillomatous → regressive</li>
+          <li><strong>EM:</strong> Characteristic <em>criss-cross / basket-weave</em> surface pattern</li>
+          <li><strong>Self-limiting;</strong> no specific treatment</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;">
+        <h3 style="color:var(--gold);">🐄 Cowpox &amp; Milkers' Nodule</h3>
+        <ul style="font-size:14px;margin-top:8px;">
+          <li><strong>Cowpox:</strong> Orthopoxvirus; Jenner's original "vaccine"</li>
+          <li><strong>Reservoir:</strong> Rodents (not cattle!) — cats act as bridge hosts</li>
+          <li><strong>Lesion:</strong> Erythematous papule → vesicle → pustule → black eschar on hands/face</li>
+          <li><strong>Milkers' Nodule:</strong> Parapoxvirus (Pseudocowpox); painless blue-red nodule</li>
+          <li><strong>Occupation:</strong> Milkers, dairy workers, vets</li>
+          <li><strong>Self-limiting</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-row" style="align-items:flex-start;">
+      <div class="card" style="flex:1;">
+        <h3 style="color:var(--mid);">🌍 Tanapox</h3>
+        <ul style="font-size:14px;margin-top:8px;">
+          <li><strong>Genus:</strong> Yatapoxvirus</li>
+          <li><strong>Endemic:</strong> Central &amp; East Africa</li>
+          <li><strong>Transmission:</strong> Via insect bites (Aedes mosquito suspected)</li>
+          <li><strong>Disease:</strong> Fever + 1–2 nodular skin lesions</li>
+          <li><strong>Self-limiting</strong></li>
+        </ul>
+      </div>
+      <div class="img-card" style="flex:1;min-width:unset;">
+        <img class="img-sm" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Orf_on_a_finger.jpg/320px-Orf_on_a_finger.jpg" alt="Orf virus lesion on finger" onerror="this.style.background='#d8f4e4';"/>
+        <div class="img-caption">
+          <span class="img-tag tag-clinical">Clinical Localized</span>
+          <strong>Orf Lesion — finger of shepherd</strong>
+          <p>Typical pustular/nodular appearance at target stage from sheep contact.</p>
+          <div class="img-source">📷 <a href="https://commons.wikimedia.org/wiki/File:Orf_on_a_finger.jpg" target="_blank">Wikimedia Commons</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:4px;">
+      <div class="hl-label">Occupational Poxvirus Summary</div>
+      <p style="font-size:14px;"><span class="badge badge-green">Orf</span> Sheep/goat farmers &nbsp;|&nbsp; <span class="badge badge-gold">Milkers' Nodule</span> Dairy workers &nbsp;|&nbsp; <span class="badge badge-blue">Cowpox</span> Cat owners, vets &nbsp;|&nbsp; <span class="badge badge-red">Smallpox</span> Eradicated (historical)</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s14">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 14</div>
+    <div class="slide-title">Clinical Comparison &amp; Visual Diagnosis</div>
+  </div>
+  <div class="slide-body">
+    <table>
+      <thead>
+        <tr>
+          <th>Disease</th>
+          <th>Virus</th>
+          <th>Rash Type</th>
+          <th>Distribution</th>
+          <th>Lymphadenopathy</th>
+          <th>Mortality</th>
+          <th>Special Feature</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Smallpox</strong></td>
+          <td>Variola major</td>
+          <td>Vesiculopustular; deep, firm</td>
+          <td>Centrifugal (face, extremities)</td>
+          <td>Absent</td>
+          <td><strong>20–30%</strong></td>
+          <td>All lesions same stage; palms/soles involved</td>
+        </tr>
+        <tr>
+          <td><strong>Monkeypox</strong></td>
+          <td>MPXV (Orthopox)</td>
+          <td>Vesiculopustular; deep</td>
+          <td>Centrifugal + genital</td>
+          <td><strong>Present (key!)</strong></td>
+          <td>1–10%</td>
+          <td>Lymphadenopathy distinguishes from smallpox</td>
+        </tr>
+        <tr>
+          <td><strong>Molluscum</strong></td>
+          <td>MCV</td>
+          <td>Pearly papules, umbilicated</td>
+          <td>Trunk, genitals, face</td>
+          <td>Absent</td>
+          <td>None</td>
+          <td>Henderson–Patterson bodies; STI in adults</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="padding: 10px 14px;">
+      <div class="img-section-label">Comparative Cutaneous Presentations</div>
+      <div class="img-grid img-grid-4">
+        
+        <div class="img-card">
+          <img class="img-sm" style="height:100px;" src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Child_with_Smallpox.jpg" alt="Smallpox Rash">
+          <div class="img-caption">
+            <span class="img-tag tag-clinical">Smallpox</span>
+            <strong>Variola Major</strong>
+            <p>Centrifugal pustular eruption.</p>
+            <div class="img-source"><a href="https://commons.wikimedia.org/wiki/File:Child_with_Smallpox.jpg" target="_blank">CDC/PHIL</a></div>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img class="img-sm" style="height:100px;" src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Smallpox_on_hands_CDC_3264.jpg" alt="Smallpox on Hands">
+          <div class="img-caption">
+            <span class="img-tag tag-clinical">Smallpox</span>
+            <strong>Palmar Lesions</strong>
+            <p>Deep pustules on palms.</p>
+            <div class="img-source"><a href="https://commons.wikimedia.org/wiki/File:Smallpox_on_hands_CDC_3264.jpg" target="_blank">CDC/PHIL</a></div>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img class="img-sm" style="height:100px;" src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Monkeypox_lesions_on_human_skin.jpg" alt="Mpox Lesions">
+          <div class="img-caption">
+            <span class="img-tag tag-clinical">Mpox</span>
+            <strong>Mpox Pustules</strong>
+            <p>Central dimple/umbilication.</p>
+            <div class="img-source"><a href="https://commons.wikimedia.org/wiki/File:Monkeypox_lesions_on_human_skin.jpg" target="_blank">UKHSA</a></div>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img class="img-sm" style="height:100px;" src="https://upload.wikimedia.org/wikipedia/commons/d/da/Molluscum_contagiosum_2019-10-18.jpg" alt="Molluscum Contagiosum">
+          <div class="img-caption">
+            <span class="img-tag tag-clinical">Molluscum</span>
+            <strong>Molluscum Papules</strong>
+            <p>Pearly dome-shaped nodules.</p>
+            <div class="img-source"><a href="https://commons.wikimedia.org/wiki/File:Molluscum_contagiosum_2019-10-18.jpg" target="_blank">Dr. E. Morrison</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gold-card" style="margin-top:2px; padding: 10px 16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:4px;">⭐ Differentiating Feature: Lymphadenopathy</div>
+      <p style="font-size:13px;"><strong>Monkeypox = LYMPHADENOPATHY PRESENT</strong>. This is the single most important clinical feature that distinguishes monkeypox from smallpox and chickenpox. Always remember this for viva examinations!</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s15">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 15</div>
+    <div class="slide-title">Laboratory Diagnosis of Poxvirus Infections</div>
+  </div>
+  <div class="slide-body">
+    <div class="card-row">
+      <div class="card" style="flex:1.3;">
+        <h2>Diagnostic Methods</h2>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Method</th><th>What It Shows</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Electron Microscopy</strong></td><td>Brick-shaped virions, surface ridges</td><td>Rapid identification; all poxviruses</td></tr>
+            <tr><td><strong>Light Microscopy</strong></td><td>Paschen bodies (in smear)</td><td>Variola, Vaccinia</td></tr>
+            <tr><td><strong>Histopathology (H&amp;E)</strong></td><td>Inclusion bodies in cytoplasm</td><td>Molluscum (Henderson–Patterson)</td></tr>
+            <tr><td><strong>PCR (real-time)</strong></td><td>Viral DNA detection; typing</td><td>Gold standard for all poxviruses</td></tr>
+            <tr><td><strong>Cell culture (Vero cells)</strong></td><td>Cytopathic effect; pock formation</td><td>Orthopoxviruses</td></tr>
+            <tr><td><strong>CAM inoculation</strong></td><td>Pock formation on chorioallantoic membrane</td><td>Distinguish variola from vaccinia</td></tr>
+            <tr><td><strong>Serology (ELISA, WB)</strong></td><td>IgM/IgG anti-poxvirus antibodies</td><td>Epidemiology, outbreak investigation</td></tr>
+            <tr><td><strong>Restriction enzyme analysis</strong></td><td>DNA fingerprinting</td><td>Forensic strain typing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <div class="blue-card">
+          <h3>Inclusion Bodies — Key Table</h3>
+          <table style="font-size:13px;margin-top:6px;">
+            <thead><tr><th>Virus</th><th>Inclusion Body</th><th>Location</th><th>Character</th></tr></thead>
+            <tbody>
+              <tr><td>Variola/Vaccinia</td><td><strong>Guarnieri bodies</strong></td><td>Cytoplasm</td><td>Eosinophilic</td></tr>
+              <tr><td>Molluscum</td><td><strong>Henderson–Patterson</strong></td><td>Cytoplasm</td><td>Eosinophilic; pushes nucleus aside</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="exam-box">
+          <div class="exam-label">⭐ Viva Favourite</div>
+          <p style="font-size:13px;"><strong>Paschen bodies</strong> = elementary bodies of smallpox virus. They are the individual virions visible under light microscopy after staining with Morozov's silver stain. <strong>Paschen = Smallpox</strong>. <br/><strong>Guarnieri = viral factory</strong> (cytoplasmic inclusion in vaccinia/variola). <br/><strong>Henderson–Patterson = Molluscum</strong>.</p>
+        </div>
+        <div class="green-card">
+          <h3>Specimen Collection</h3>
+          <ul style="font-size:13px;">
+            <li><strong>Vesicle fluid/scrapings</strong> — preferred for PCR, EM, culture</li>
+            <li><strong>Crusts</strong> — for PCR</li>
+            <li><strong>Blood (EDTA)</strong> — systemic infections</li>
+            <li><strong>Oropharyngeal swab</strong> — early infection (Mpox)</li>
+            <li>Handle under <strong>BSL-3/4</strong> (variola: BSL-4)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s16">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 16</div>
+    <div class="slide-title">Prevention, Control &amp; Treatment</div>
+  </div>
+  <div class="slide-body">
+    <div class="card-row">
+      <div class="card" style="flex:1.2;">
+        <h2>Vaccines</h2>
+        <table style="margin-top:8px;font-size:13.5px;">
+          <thead><tr><th>Vaccine</th><th>Type</th><th>Used For</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Vaccinia (Dryvax/ACAM2000)</strong></td>
+              <td>Live attenuated</td>
+              <td>Smallpox; post-exposure Mpox</td>
+              <td>Produces "take" (pock at site); 85% effective against Mpox</td>
+            </tr>
+            <tr>
+              <td><strong>JYNNEOS (Imvamune/Imvanex)</strong></td>
+              <td>MVA — replication-deficient</td>
+              <td>Smallpox &amp; Monkeypox</td>
+              <td>Preferred in immunocompromised; 2 doses SC</td>
+            </tr>
+            <tr>
+              <td><strong>LC16m8</strong></td>
+              <td>Live attenuated (Japan)</td>
+              <td>Smallpox</td>
+              <td>Low neurovirulence; used in Japan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <div class="card">
+          <h2>Antiviral Treatment</h2>
+          <ul style="font-size:14px;">
+            <li><strong>Tecovirimat (TPOXX/ST-246):</strong> Inhibits VP37 (wrapping protein); approved for smallpox &amp; Mpox</li>
+            <li><strong>Cidofovir / Brincidofovir:</strong> Nucleotide analog; inhibits viral DNA polymerase; severe poxvirus infections</li>
+            <li><strong>Vaccinia Immune Globulin (VIG):</strong> For complications of vaccinia vaccine</li>
+          </ul>
+        </div>
+        <div class="green-card">
+          <h3>Infection Control</h3>
+          <ul style="font-size:13px;">
+            <li>Contact + droplet precautions (Mpox/Smallpox)</li>
+            <li>Isolate confirmed/suspected cases</li>
+            <li>Contact tracing (Mpox)</li>
+            <li>PPE: gown, gloves, N95 mask, eye protection</li>
+            <li>Environmental decontamination with EPA-approved disinfectants</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:8px;">
+      <div class="hl-label">Eradication Story — The World's Greatest Public Health Achievement</div>
+      <p style="font-size:14px;">Smallpox eradication (1967–1980) was achieved through <strong>ring vaccination</strong> (vaccinating all known contacts around each case) rather than mass vaccination. The last natural case occurred in <strong>Ali Maow Maalin, Somalia, October 1977</strong>. WHO declared eradication in <strong>May 1980</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s17">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 17</div>
+    <div class="slide-title">Mnemonics &amp; High-Yield Exam Points</div>
+  </div>
+  <div class="slide-body">
+    <div class="card-row">
+      <div class="mnemonic-box" style="flex:1;">
+        <div class="mn-label">🧠 Mnemonic 1 — "SPEC" (Poxvirus features)</div>
+        <div class="mn-grid">
+          <div class="mn-item"><div class="mn-letter">S</div><div class="mn-word">Symmetry: Complex</div></div>
+          <div class="mn-item"><div class="mn-letter">P</div><div class="mn-word">Poxes (skin lesions)</div></div>
+          <div class="mn-item"><div class="mn-letter">E</div><div class="mn-word">Enveloped</div></div>
+          <div class="mn-item"><div class="mn-letter">C</div><div class="mn-word">Cytoplasmic replication</div></div>
+        </div>
+      </div>
+      <div class="mnemonic-box" style="flex:1;">
+        <div class="mn-label">🧠 Mnemonic 2 — "MVCCO" (Orthopoxvirus members)</div>
+        <div class="mn-grid">
+          <div class="mn-item"><div class="mn-letter">M</div><div class="mn-word">Monkeypox</div></div>
+          <div class="mn-item"><div class="mn-letter">V</div><div class="mn-word">Variola (smallpox)</div></div>
+          <div class="mn-item"><div class="mn-letter">C</div><div class="mn-word">Cowpox</div></div>
+          <div class="mn-item"><div class="mn-letter">C</div><div class="mn-word">Camelpox</div></div>
+          <div class="mn-item"><div class="mn-letter">O</div><div class="mn-word">(Vaccinia)</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-row" style="margin-top:4px;">
+      <div class="exam-box" style="flex:1;">
+        <div class="exam-label">⭐ High-Yield Points — Must Know for Viva</div>
+        <ul style="font-size:14px;">
+          <li>Only DNA virus to replicate in cytoplasm → Poxvirus</li>
+          <li>Largest medically important human virus → Poxvirus</li>
+          <li>Paschen bodies = smallpox elementary bodies (LM)</li>
+          <li>Guarnieri bodies = poxvirus factories (cytoplasm, H&amp;E)</li>
+          <li>Henderson–Patterson bodies = Molluscum</li>
+          <li>Lymphadenopathy = distinguishes Monkeypox from Smallpox</li>
+          <li>Smallpox eradicated 1980; last natural case 1977 (Somalia)</li>
+          <li>Orf virus EM: criss-cross / basket-weave pattern</li>
+          <li>Smallpox rash: centrifugal, all same stage, palms/soles involved</li>
+          <li>Chickenpox rash: centripetal, mixed stages (NOT a poxvirus!)</li>
+          <li>Jenner's first vaccine used cowpox (1796)</li>
+          <li>Molluscum: self-limited; Henderson–Patterson on histology</li>
+          <li>Tecovirimat (TPOXX): antiviral for poxviruses</li>
+          <li>JYNNEOS = preferred vaccine for Mpox</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:0.7;">
+        <h3>Inclusion Body Quick Reference</h3>
+        <table style="font-size:13px;margin-top:8px;">
+          <thead><tr><th>Name</th><th>Virus</th><th>Site</th></tr></thead>
+          <tbody>
+            <tr><td>Paschen bodies</td><td>Variola</td><td>LM smear</td></tr>
+            <tr><td>Guarnieri bodies</td><td>Vaccinia/Variola</td><td>Cytoplasm</td></tr>
+            <tr><td>Henderson–Patterson</td><td>Molluscum</td><td>Epidermis</td></tr>
+            <tr><td>Bollinger bodies</td><td>Fowlpox</td><td>Cytoplasm</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:10px;" class="gold-card">
+          <p style="font-size:13px;"><strong>CAM (Chorioallantoic Membrane) pock size:</strong><br/>Variola = small, white pocks at 35°C<br/>Vaccinia = large, hemorrhagic pocks at 38°C<br/>This differentiates the two in the lab.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s18">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 18</div>
+    <div class="slide-title">Summary — Key Concepts at a Glance</div>
+  </div>
+  <div class="slide-body">
+    <div class="summary-grid">
+      <div class="sum-card sc1">
+        <div class="sum-num">1</div>
+        <div class="sum-label">Classification</div>
+        <ul style="font-size:13.5px;">
+          <li>Family: Poxviridae</li>
+          <li>Chordopoxvirinae (vertebrates) &amp; Entomopoxvirinae (insects)</li>
+          <li>Key genera: Orthopoxvirus, Molluscipoxvirus, Parapoxvirus, Yatapoxvirus</li>
+          <li>Orthopoxvirus: Variola, Vaccinia, Monkeypox, Cowpox</li>
+        </ul>
+      </div>
+      <div class="sum-card sc2">
+        <div class="sum-num">2</div>
+        <div class="sum-label">Morphology</div>
+        <ul style="font-size:13.5px;">
+          <li>Largest animal virus (200–400 nm)</li>
+          <li>Brick-shaped; complex symmetry</li>
+          <li>Enveloped; dsDNA ~190–260 kbp</li>
+          <li>Core + lateral bodies + inner membrane + outer envelope</li>
+          <li>Own RNA polymerase → cytoplasmic replication</li>
+        </ul>
+      </div>
+      <div class="sum-card sc3">
+        <div class="sum-num">3</div>
+        <div class="sum-label">Clinical Diseases</div>
+        <ul style="font-size:13.5px;">
+          <li><strong>Smallpox</strong> — eradicated; centrifugal rash</li>
+          <li><strong>Monkeypox</strong> — re-emerging; lymphadenopathy</li>
+          <li><strong>Molluscum</strong> — umbilicated papules; H–P bodies</li>
+          <li><strong>Orf</strong> — shepherds; criss-cross EM</li>
+          <li><strong>Cowpox</strong> — cats/rodents; Jenner's vaccine</li>
+        </ul>
+      </div>
+      <div class="sum-card sc4">
+        <div class="sum-num">4</div>
+        <div class="sum-label">Diagnosis &amp; Prevention</div>
+        <ul style="font-size:13.5px;">
+          <li>PCR — gold standard</li>
+          <li>EM — rapid; Paschen/Guarnieri/H–P bodies on microscopy</li>
+          <li>Vaccines: ACAM2000; JYNNEOS (Mpox)</li>
+          <li>Antiviral: Tecovirimat (TPOXX)</li>
+          <li>BSL-3 (Mpox) / BSL-4 (Variola) required</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mnemonic-box" style="margin-top:16px;">
+      <div class="mn-label">🧠 Master Mnemonic — "POXES are BIG, Complex, and Cytoplasmic"</div>
+      <p style="color:rgba(255,255,255,0.85);font-size:14px;margin-top:8px;line-height:1.7;">
+        <strong style="color:var(--gold2);">P</strong>oxviridae family · 
+        <strong style="color:var(--gold2);">O</strong>wn RNA polymerase (cytoplasmic replication) · 
+        <strong style="color:var(--gold2);">X</strong>-large size (200–400 nm) · 
+        <strong style="color:var(--gold2);">E</strong>nveloped · 
+        <strong style="color:var(--gold2);">S</strong>mallpox eradicated (1980)
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s19">
+  <div class="slide-header">
+    <div class="slide-num">SLIDE 19</div>
+    <div class="slide-title">Viva Questions &amp; Answers</div>
+  </div>
+  <div class="slide-body" style="padding-top:20px;">
+    <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Click each question to reveal the answer.</p>
+
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q1. Which virus is the largest medically important virus in humans?<span class="viva-arrow">▼</span></div>
+      <div class="viva-a"><strong>Poxviruses</strong> (specifically Variola/Vaccinia) are the largest medically important human viruses at 200–400 nm. Visible under light microscopy. Note: Mimivirus is technically larger but does not infect humans.</div>
+    </div>
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q2. Why do poxviruses replicate in the cytoplasm, unlike other DNA viruses?<span class="viva-arrow">▼</span></div>
+      <div class="viva-a">Because poxviruses <strong>encode their own DNA-dependent RNA polymerase</strong> within the virion. This enzyme transcribes viral mRNA directly in the cytoplasm without requiring the host cell nucleus, unlike all other DNA viruses which rely on nuclear host machinery.</div>
+    </div>
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q3. What are Guarnieri bodies?<span class="viva-arrow">▼</span></div>
+      <div class="viva-a"><strong>Guarnieri bodies</strong> are eosinophilic intracytoplasmic inclusion bodies found in cells infected with Vaccinia or Variola virus. They represent viral "factories" — sites of active viral DNA replication and assembly. Seen in H&amp;E stained sections of infected skin.</div>
+    </div>
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q4. How do you differentiate smallpox rash from chickenpox rash?<span class="viva-arrow">▼</span></div>
+      <div class="viva-a"><strong>Smallpox:</strong> Centrifugal (face + extremities > trunk), all lesions in SAME stage, deep-seated firm pustules, involves palms and soles, no lymphadenopathy. <strong>Chickenpox:</strong> Centripetal (trunk > face), MIXED stages simultaneously, superficial thin-walled vesicles, spares palms/soles. Also: Chickenpox is caused by VZV (Herpesvirus), NOT a poxvirus.</div>
+    </div>
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q5. What is the clinical feature that distinguishes Monkeypox from Smallpox?<span class="viva-arrow">▼</span></div>
+      <div class="viva-a"><strong>Lymphadenopathy</strong> — monkeypox causes prominent tender lymph node enlargement (submandibular, cervical, inguinal), whereas smallpox does NOT cause lymphadenopathy. This is the single most important distinguishing clinical feature.</div>
+    </div>
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q6. Name the inclusion body in Molluscum contagiosum. What does it look like histologically?<span class="viva-arrow">▼</span></div>
+      <div class="viva-a"><strong>Henderson–Patterson bodies</strong> (also called "molluscum bodies"). Histologically: large eosinophilic intracytoplasmic inclusions that progressively enlarge and push the nucleus to the periphery of epidermal keratinocytes. Pathognomonic for molluscum contagiosum.</div>
+    </div>
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q7. What is the genus of Orf virus and what is its unique EM appearance?<span class="viva-arrow">▼</span></div>
+      <div class="viva-a"><strong>Genus: Parapoxvirus</strong>. Unique EM: Ovoid virions with a characteristic <strong>criss-cross / basket-weave pattern</strong> of surface tubular filaments, distinguishing it from brick-shaped Orthopoxviruses with random surface ridges.</div>
+    </div>
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q8. When was smallpox eradicated and what strategy was used?<span class="viva-arrow">▼</span></div>
+      <div class="viva-a">Smallpox was declared eradicated by WHO in <strong>May 1980</strong>. The eradication campaign (1967–1980) used <strong>ring vaccination</strong> — identifying cases, then vaccinating all immediate contacts around each case — rather than mass vaccination. Last natural case: Ali Maow Maalin, Somalia, October 1977.</div>
+    </div>
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q9. Name two approved antivirals for poxvirus infections.<span class="viva-arrow">▼</span></div>
+      <div class="viva-a"><strong>1. Tecovirimat (TPOXX/ST-246)</strong> — inhibits VP37, a protein required for wrapping the intracellular mature virus; approved for smallpox and monkeypox. <strong>2. Brincidofovir (Tembexa)</strong> — lipid conjugate of cidofovir; inhibits viral DNA polymerase; approved for smallpox. Cidofovir itself is used off-label.</div>
+    </div>
+    <div class="viva-item">
+      <div class="viva-q" onclick="toggleViva(this)">Q10. What are Paschen bodies?<span class="viva-arrow">▼</span></div>
+      <div class="viva-a"><strong>Paschen bodies</strong> are elementary bodies of the variola (smallpox) virus — they represent individual viral particles. They can be visualized under light microscopy after <strong>Morozov's silver staining</strong> of vesicle fluid smears. They appear as dark brown-black granules. Named after Enrique Paschen (1906).</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s20">
+  <div id="thankyou">
+    <svg style="position:absolute;opacity:0.06;" width="400" height="400" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="100" stroke="white" stroke-width="3" fill="none"/>
+      <circle cx="200" cy="200" r="70" stroke="white" stroke-width="2" fill="none"/>
+      <circle cx="200" cy="200" r="40" stroke="white" stroke-width="1.5" fill="none"/>
+      <line x1="200" y1="100" x2="200" y2="70" stroke="white" stroke-width="2"/>
+      <circle cx="200" cy="62" r="6" fill="white"/>
+      <line x1="270" y1="130" x2="292" y2="108" stroke="white" stroke-width="2"/>
+      <circle cx="299" cy="101" r="6" fill="white"/>
+      <line x1="300" y1="200" x2="330" y2="200" stroke="white" stroke-width="2"/>
+      <circle cx="337" cy="200" r="6" fill="white"/>
+      <line x1="270" y1="270" x2="292" y2="292" stroke="white" stroke-width="2"/>
+      <circle cx="299" cy="299" r="6" fill="white"/>
+      <line x1="200" y1="300" x2="200" y2="330" stroke="white" stroke-width="2"/>
+      <circle cx="200" cy="337" r="6" fill="white"/>
+      <line x1="130" y1="270" x2="108" y2="292" stroke="white" stroke-width="2"/>
+      <circle cx="101" cy="299" r="6" fill="white"/>
+      <line x1="100" y1="200" x2="70" y2="200" stroke="white" stroke-width="2"/>
+      <circle cx="63" cy="200" r="6" fill="white"/>
+      <line x1="130" y1="130" x2="108" y2="108" stroke="white" stroke-width="2"/>
+      <circle cx="101" cy="101" r="6" fill="white"/>
+    </svg>
+    <div class="ty-main">Thank You</div>
+    <div class="ty-sub">For your time and attention</div>
+    <div style="display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:30px;">
+      <div class="presenter-avatar">SR</div>
+      <div style="text-align:left;">
+        <div style="color:var(--white);font-size:16px;font-weight:700;">Syrpai Ryngksai</div>
+        <div style="color:var(--sky);font-size:13px;">MBBS 2nd Year — Microbiology</div>
+      </div>
+    </div>
+    <div style="margin-bottom:28px;">
+      <div style="color:rgba(255,255,255,0.5);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">References</div>
+      <div>
+        <span class="ref-chip">📘 Ananthanarayan &amp; Paniker — Medical Microbiology (10th ed.)</span>
+        <span class="ref-chip">📗 Jawetz, Melnick &amp; Adelberg — Medical Microbiology (28th ed.)</span>
+        <span class="ref-chip">📙 Apurba Sankar Sastry — Essentials of Medical Microbiology</span>
+        <span class="ref-chip">📕 Murray PR — Medical Microbiology</span>
+        <span class="ref-chip">🌐 CDC Poxvirus Resources — <a href="https://www.cdc.gov/poxvirus/" target="_blank" style="color:var(--sky);">cdc.gov/poxvirus</a></span>
+        <span class="ref-chip">🌐 WHO Monkeypox — <a href="https://www.who.int/news-room/fact-sheets/detail/monkeypox" target="_blank" style="color:var(--sky);">who.int</a></span>
+      </div>
+    </div>
+    <div style="color:rgba(255,255,255,0.3);font-size:11px;letter-spacing:.05em;">
+      Image sources: Wikimedia Commons (CDC/PHIL) — all images are public domain or CC licensed.
+      &nbsp;|&nbsp; All rights belong to respective owners.
+    </div>
+  </div>
+</div>
+
+</div><div id="slide-nav">
+  <button class="sn-btn" onclick="prevSlide()">&#8592; Previous</button>
+  <button class="sn-btn" onclick="nextSlide()">Next &#8594;</button>
+</div>
+
+<script>
+const TOTAL = 20;
+let current = 1;
+
+function showSlide(n) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('s' + n);
+  if (target) target.classList.add('active');
+  document.getElementById('slide-counter').textContent = n + ' / ' + TOTAL;
+  document.getElementById('pbar').style.width = (n / TOTAL * 100) + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function nextSlide() {
+  if (current < TOTAL) { current++; showSlide(current); }
+}
+
+function prevSlide() {
+  if (current > 1) { current--; showSlide(current); }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+});
+
+function toggleViva(el) {
+  const ans = el.nextElementSibling;
+  const arrow = el.querySelector('.viva-arrow');
+  ans.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+showSlide(1);
+</script>
+</body>
+</html>
